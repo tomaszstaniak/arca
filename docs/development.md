@@ -1,6 +1,5 @@
 ---
 type: guide
-updated: 2026-11-16
 ---
 
 # Development
@@ -9,8 +8,7 @@ updated: 2026-11-16
 
 Release targets are x86_64 PC mainline ABIv1 (`v1`), x86_64 PC ABIv11
 (`abiv11`) and native Raspberry Pi AArch64 ABIv1 (`raspi`). PC builds use
-GCC 10.5.0; Pi uses Clang 20.1.0, each with its matching SDK. Pi validation
-uses QEMU and does not establish support on real Raspberry Pi hardware.
+GCC 10.5.0; Pi uses Clang 20.1.0, each with its matching SDK.
 Hosted AROS is a separate target. Outputs are separated under
 `build/v1-x86_64`, `build/abiv11-x86_64` and `build/raspi-aarch64`.
 
@@ -150,7 +148,7 @@ libarchive's RAR 4 extended times come out shifted by the zone; RAR goes to
   `CON:` and file handlers refuse at once) the same text is written as UTF-8,
   since Limpet shows UTF-8. Limpet sends typed commands to the Shell as UTF-8
   (its README), so a non-ASCII name typed there will not match the ISO-8859-1
-  name on disk; not handled here and not tested.
+  name on disk; such names are not converted.
 - Passwords (7z, RAR and ZIP with ZipCrypto or AES, through unarc-7z): an encrypted entry list is asked for
   at once; encrypted entries before anything is written. On an interactive
   console the password is read without echo (Limpet's UTF-8 as it is,
@@ -260,7 +258,7 @@ starting a helper fail after its output file is open.
 
 ## Package
 
-Build for a release name first: `UNARC_RELEASE=0.1.1 scripts/build.sh <target>`.
+Build for a release name first: `UNARC_RELEASE=<version> scripts/build.sh <target>`.
 The name goes into both programs' `$VER` after the date and into what they
 show (the settings window, `arca-cli HELP`); without it they are
 `0.0.4-dev`. The `$VER` version.revision is major.(minor * 100 + patch), since
@@ -284,19 +282,18 @@ AROS `.pkg` next to it, which the system's own `C:Unpack` installs
 (`Unpack Arca-<version>-aros-x86_64-abiv1-pc.pkg TO SYS:Utilities`). Unpack keeps no
 protection bits or dates; the files get the volume's defaults (`rwed`).
 
-## Application names
+## Names
 
-The application is now Arca and the command is arca-cli. The repository,
-UNARC_* build variables, test variables and helper filenames remain unchanged.
-The build emits Arca and arca-cli plus build-only Unarc/unarc-cli aliases for
-existing staging scripts; packages contain only the new application names.
-The MUI application base stays UNARC to preserve MUI preferences. Application
-settings load Arca.prefs first, fall back to Unarc.prefs, and save Arca.prefs.
-Existing Workbench default-tool associations must be updated to Arca manually.
+The programs are Arca and arca-cli; the project's earlier name, Unarc, remains in
+the repository name, the `UNARC_*` build and test variables and the helper file
+names. The build also writes `Unarc`/`unarc-cli` aliases for the test staging
+scripts; packages contain only Arca and arca-cli. The MUI application base is
+`UNARC`, so existing MUI settings apply. Settings are read from `Arca.prefs`,
+or from `Unarc.prefs` when that is the only one, and saved to `Arca.prefs`.
 
 ## Publishing a release
 
-Set `APKG_PACK` to the absolute path of apkg-pack.pyz 0.2.0. Build all three targets with
+Set `APKG_PACK` to the absolute path of `apkg-pack.pyz` (from the apkg project). Build each target with
 `UNARC_RELEASE=<version> scripts/build.sh <target>`, then run
 `packaging/make-package.sh <version> <target>`. Packages contain the per-ABI embedded
 manifest and application.json and use full AROS target names. Packaging strips
@@ -310,6 +307,5 @@ Export `UNARC_SDK_V1`, `UNARC_SDK_ABIV11` and `UNARC_SDK_RASPI`, plus the matchi
 directories. Each kit uses that target's strip tool; the Pi relink script uses
 Clang and exports `RPI_SDK`. These kits contain Arca/arca-cli objects and LGPL
 library archives; rebuild the separate 7-Zip helper from source. LLVM runtime
-sources are linked by exact upstream URL and hash rather than bundled. Check and test
-the actual apkg ZIPs before uploading. Package metadata does not establish runtime
-support by itself; publish only the targets checked on their own systems.
+sources are linked by exact upstream URL and hash rather than bundled.
+For a release of some targets only, add `--targets v1,raspi` (any of `v1`, `abiv11`, `raspi`).
