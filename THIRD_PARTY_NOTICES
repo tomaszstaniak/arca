@@ -79,22 +79,24 @@ AROS SDK startup code and link libraries
   Copyright (C) The AROS Development Team.
   Licence: AROS Public License 1.1 (licenses/AROS-APL-1.1.txt).
 
-Tabler Icons (archive, folder, file-text; outline)
-  Copyright (c) 2020-2026 Paweł Kuna.
-  Source: https://github.com/tabler/tabler-icons
-  Revision: ed177a085b652fe04ec4f37ced867c94621e7840
-  Licence: MIT (licenses/tabler-icons-MIT.txt).
-  SVG geometry unchanged; exported in blue to 64x64 PNG for AROS icons.
+Drawer icon (Arca.info beside the Arca drawer)
+  The drawer of Gorilla, the default icon set of AROS (def_Drawer.png,
+  unchanged), with a small mark added. The picture is distributed under
+  the terms of the GNU General Public License, like Gorilla; the text is
+  in Gorilla-drawer-GPL-2.0.txt. It is a separate file, and
+  this licence covers only the drawer icon, not the program.
+  Source: https://github.com/aros-development-team/AROS
+  (images/IconSets/Gorilla); both layers and the script that joins them
+  are in the source repository of this program.
 
 Zunekit (table and discrete slider, source pin in deps.lock)
   Copyright (c) 2026 Tomasz Staniak. Licence: MIT
   (licenses/zunekit-MIT.txt). Compiled into Arca.
 
-Application icon
-  Orca archive-box artwork supplied by the application author, Tomasz Staniak.
-  Included under the application MIT licence. Original artwork and deterministic
-  alpha cleanup/export are preserved in assets/source/orca/ and scripts/.
-  The Tabler licence applies to the folder/document artwork, not this icon.
+Program and document icons
+  Drawn for Arca by its author, Tomasz Staniak, under the application MIT
+  licence (assets/source/icon/icon.lua). The program icon follows the
+  author's orca artwork in assets/source/orca/.
 
 LLVM libc++, libc++abi and libunwind 20.1.0 (Raspberry Pi unarc-7z only)
   Copyright (C) The LLVM Project and contributors.

@@ -1,6 +1,6 @@
 id = "arca"
 version = "@VERSION@"
-revision = 1
+revision = 2
 summary = "Pack, browse and extract archives with a native Zune interface"
 category = "utility/archive"
 license = "MIT; bundled libraries and helpers retain their own licences"

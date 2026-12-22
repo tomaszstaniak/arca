@@ -276,6 +276,10 @@ source revision) and writes `dist/SHA256SUMS.<abi>`. It refuses to replace a
 file in `dist/`, to package uncommitted sources, and to package programs built
 for another release name.
 
+`packaging/revise-package.py <published.zip> <new.zip> <abiv11|v1|raspi>` makes a
+new package revision when only icons or texts change: the programs are copied
+from the published archive, the rest comes from the committed source tree.
+
 For systems using the older `C:Unpack` installer, `packaging/zip-to-pkg.py
 dist/Arca-<version>-aros-x86_64-abiv1-pc.zip` writes the same files, byte for byte, as an
 AROS `.pkg` next to it, which the system's own `C:Unpack` installs
